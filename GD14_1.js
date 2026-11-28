@@ -3,11 +3,12 @@ const KeranjangBelanja = (function () {
 
     function init() {
         const items = [];
+
         const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
 
         return {
             tambah(nama, harga, jumlah = 1) {
-                const item = items.find(i => i.nama === nama);
+                const item = items.find(item => item.nama === nama);
 
                 if (item) {
                     item.jumlah += jumlah;
@@ -17,7 +18,7 @@ const KeranjangBelanja = (function () {
             },
 
             hapus(nama) {
-                const index = items.findIndex(i => i.nama === nama);
+                const index = items.findIndex(item => item.nama === nama);
 
                 if (index !== -1) {
                     items.splice(index, 1);
@@ -28,15 +29,18 @@ const KeranjangBelanja = (function () {
             },
 
             total() {
-                return items.reduce((total, item) => {
-                    return total + (item.harga * item.jumlah);
+                return items.reduce((sum, item) => {
+                    return sum + (item.harga * item.jumlah);
                 }, 0);
             },
 
             tampilkan() {
                 items.forEach(item => {
                     const subtotal = item.harga * item.jumlah;
-                    console.log(`- ${item.nama} x${item.jumlah} = ${rupiah(subtotal)}`);
+
+                    console.log(
+                        `- ${item.nama} x${item.jumlah} = ${rupiah(subtotal)}`
+                    );
                 });
 
                 console.log(`Total: ${rupiah(this.total())}`);
@@ -49,6 +53,7 @@ const KeranjangBelanja = (function () {
             if (!instance) {
                 instance = init();
             }
+
             return instance;
         }
     };
@@ -63,8 +68,6 @@ k2.tambah("Buku", 50000, 1);
 
 console.log("Keranjang sama?", k1 === k2);
 k2.tampilkan();
-
 console.log("Hapus Pulpen:", k1.hapus("Pulpen"));
 console.log("Hapus Pensil:", k1.hapus("Pensil"));
-
 k1.tampilkan();
